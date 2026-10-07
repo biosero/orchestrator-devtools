@@ -10,8 +10,8 @@
 *   @biosero/product-code-allowed-approvers
 
 # devops managed
-/.github        @biosero/devops
-/kube           @biosero/devops
+/.github        @biosero/devops @biosero/product-code-allowed-approvers
+/kube           @biosero/devops @biosero/product-code-allowed-approvers
 /terraform      @biosero/devops
-**/Dockerfile   @biosero/devops
-/build          @biosero/devops
+**/Dockerfile   @biosero/devops @biosero/product-code-allowed-approvers
+/build          @biosero/devops @biosero/product-code-allowed-approvers
