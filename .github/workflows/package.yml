@@ -28,7 +28,7 @@ jobs:
         fetch-depth: 0
 
     - name: Setup DotNet
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
 
     - name: Install AzureSignTool
       run: dotnet tool install --global azuresigntool -v diag --ignore-failed-sources
@@ -82,6 +82,8 @@ jobs:
     steps:
       - name: Download nupkgs
         uses: actions/download-artifact@v8
+        with:
+          name: Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
 
       - name: Setup DotNet
         uses: actions/setup-dotnet@v6
@@ -91,4 +93,4 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish
-        run: dotnet nuget push Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg/Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
+        run: dotnet nuget push Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
