@@ -15,23 +15,26 @@ namespace Acme.Orchestrator.Scripting
         {
             using var httpClient = context.CreateHttpClient();
 
-            httpClient.BaseAddress = new Uri("https://timeapi.io");
+            httpClient.BaseAddress = new Uri("https://jsonplaceholder.typicode.com");
 
-            var response = await httpClient.GetFromJsonAsync<Reponse>("/api/Time/current/zone?timeZone=America/Los_Angeles");
+            var response = await httpClient.GetFromJsonAsync<Reponse>("/posts/1");
 
-            await context.UpdateGlobalVariableAsync("Time", response?.DateTime.ToString("G"));
+            await context.UpdateGlobalVariableAsync("Title", response?.Title);
         }
 
         public class Reponse
         {
-            [JsonPropertyName("dateTime")]
-            public DateTime DateTime { get; set; }
+            [JsonPropertyName("userId")]
+            public int UserId { get; set; }
 
-            [JsonPropertyName("dayOfWeek")]
-            public string? DayOfWeek { get; set; }
+            [JsonPropertyName("id")]
+            public int Id { get; set; }
 
-            [JsonPropertyName("timeZone")]
-            public string? TimeZone { get; set; }
+            [JsonPropertyName("title")]
+            public string? Title { get; set; }
+
+            [JsonPropertyName("body")]
+            public string? Body { get; set; }
         }
     }
 }
