@@ -75,7 +75,7 @@ jobs:
 
   publishGithub:
     name: Publish to GitHub packages
-    if: contains(${{ needs.build.outputs.version }}, '-') # we are only pushing prerelease packages to GitHub packages feed since official releases are pushed to NuGet.org
+    if: github.event_name != 'pull_request' && contains(${{ needs.build.outputs.version }}, '-') # we are only pushing prerelease packages to GitHub packages feed since official releases are pushed to NuGet.org
     needs: build
     runs-on: ubuntu-latest
 
