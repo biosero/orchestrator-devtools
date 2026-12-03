@@ -21,13 +21,13 @@ namespace Acme.Orchestrator.Scripting.Tests
             var context = new WorkflowContext(
                 new Parameter
                 {
-                    Name = "Time",
+                    Name = "Title",
                     ValueType = ParameterValueType.String,
                 });
 
             await script.RunAsync(client, context, CancellationToken.None);
 
-            Assert.IsNotNull(context.GetGlobalVariableValue<string>("Time"));
+            Assert.IsNotNull(context.GetGlobalVariableValue<string>("Title"));
         }
 
         [TestMethod]
@@ -47,13 +47,13 @@ namespace Acme.Orchestrator.Scripting.Tests
             var context = new WorkflowContext(
                 new Parameter
                 {
-                    Name = "Time",
+                    Name = "Title",
                     ValueType = ParameterValueType.String,
                 });
 
             await ScriptHelper.RunAsync(scriptText, client, context);
 
-            Assert.IsNotNull(context.GetGlobalVariableValue<string>("Time"));
+            Assert.IsNotNull(context.GetGlobalVariableValue<string>("Title"));
         }
     }
 }
