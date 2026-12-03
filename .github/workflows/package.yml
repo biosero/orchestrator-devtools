@@ -75,7 +75,7 @@ jobs:
 
   publishGithub:
     name: Publish to GitHub packages
-    # if: github.event_name != 'pull_request' && contains(needs.build.outputs.version, '-') # we are only pushing prerelease packages to GitHub packages feed since official releases are pushed to NuGet.org
+    if: github.event_name != 'pull_request' && contains(needs.build.outputs.version, '-') # we are only pushing prerelease packages to GitHub packages feed since official releases are pushed to NuGet.org
     needs: build
     runs-on: ubuntu-latest
 
@@ -85,9 +85,6 @@ jobs:
         with:
           name: Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
 
-      - name: Display structure of downloaded files
-        run: ls -R
-
       - name: Setup DotNet
         uses: actions/setup-dotnet@v6
         with:
@@ -95,5 +92,5 @@ jobs:
         env:
           NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # - name: Publish
-      #   run: dotnet nuget push Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
+      - name: Publish
+        run: dotnet nuget push Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
