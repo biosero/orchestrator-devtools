@@ -82,6 +82,8 @@ jobs:
     steps:
       - name: Download nupkgs
         uses: actions/download-artifact@v8
+        with:
+          name: Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
 
       - name: Display structure of downloaded files
         run: ls -R
@@ -94,4 +96,4 @@ jobs:
           NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # - name: Publish
-      #   run: dotnet nuget push Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg/Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
+      #   run: dotnet nuget push Biosero.Orchestrator.ScriptingTools.${{ needs.build.outputs.version }}.nupkg
